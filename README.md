@@ -1,5 +1,63 @@
 # Next + Netlify Starter
 
+## OCI Bucket Manager (GUI)
+
+Esta app agrega una interfaz gráfica para conectarte a Oracle Cloud (OCI) y crear/eliminar muchos buckets de Object Storage a partir de una lista de subdominios.
+
+### Requisitos
+
+- Node.js (en este sandbox ya está)
+- Credenciales OCI en un archivo de config (normalmente `~/.oci/config`)
+- Un compartment OCID donde se crean los buckets
+
+### Configuración
+
+1. Instalar dependencias:
+
+```bash
+npm install
+```
+
+2. Copiar variables de entorno:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Editar `.env.local` y poner al menos:
+
+- `OCI_COMPARTMENT_ID` (obligatorio)
+
+Opcionales:
+
+- `OCI_CONFIG_PATH` (si no usas `~/.oci/config`)
+- `OCI_CONFIG_PROFILE` (por defecto `DEFAULT`)
+- `OCI_REGION` (ej: `us-ashburn-1`). Si no lo pones, el SDK usa la región del config.
+
+### Ejecutar
+
+```bash
+npm run dev
+```
+
+Abrir `http://localhost:3000`.
+
+### Qué hace
+
+- Lista buckets del compartment
+- Crea bucket individual
+- Elimina bucket individual
+- Batch create/delete:
+  - Pega `bucket names` o `subdominios` (1 por línea)
+  - Puedes usar `prefix` para que el nombre final sea `prefix + subdominio_normalizado`
+
+### Endpoints (API)
+
+- `GET /api/oci/buckets/list`
+- `POST /api/oci/buckets/create` body: `{ "name": "..." }`
+- `POST /api/oci/buckets/delete` body: `{ "name": "..." }`
+- `POST /api/oci/buckets/batch` body: `{ "action": "create"|"delete", "names": [], "subdomains": [], "prefix": "", "concurrency": 3 }`
+
 [![Netlify Status](https://api.netlify.com/api/v1/badges/46648482-644c-4c80-bafb-872057e51b6b/deploy-status)](https://app.netlify.com/sites/next-dev-starter/deploys)
 
 This is a [Next.js](https://nextjs.org/) v12 project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) and set up to be instantly deployed to [Netlify](https://url.netlify.com/SyTBPVamO)!
