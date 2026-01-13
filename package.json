@@ -9,6 +9,8 @@
   },
   "dependencies": {
     "next": "^12.1.5",
+    "oci-objectstorage": "^2.123.0",
+    "oci-sdk": "^2.123.0",
     "react": "^17.0.2",
     "react-dom": "^17.0.2"
   },
